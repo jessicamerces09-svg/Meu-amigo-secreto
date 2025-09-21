@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Sorteio - Amigo Secreto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* RESET */
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f9f9f9; /* fundo claro */
+      margin: 0;
+      padding: 0;
+      color: #1a1a1a;
+    }
+
+    /* CABEÇALHO */
+    .header {
+      background: #ff3b8f; /* rosa principal */
+      color: white;
+      text-align: center;
+      padding: 24px 12px;
+    }
+
+    .header img {
+      width: 180px;
+      max-width: 40%;
+      margin-bottom: 8px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    .container {
+      background: white;
+      max-width: 700px;
+      margin: -30px auto 0 auto; /* "puxa" para cima sobrepondo o cabeçalho */
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    input#nomeAmigo {
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      width: 60%;
+      max-width: 320px;
+      background: #fff;
+      color: #1a1a1a;
+    }
+
+    button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      background: #ff3b8f;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: background 0.2s ease;
+    }
+
+    button:hover {
+      background: #d93278;
+    }
+
+    ul#listaNomes {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    ul#listaNomes li {
+      background: #1a1a1a;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 8px;
+      min-width: 100px;
+      text-align: center;
+    }
+
+    #resultado {
+      margin-top: 12px;
+      font-weight: 700;
+    }
+
+    .erro { color: #ff3b3b; }
+    .sucesso { color: #00b894; }
+
+    @media(max-width: 480px){
+      input#nomeAmigo { width: 100%; }
+      .header img { width: 140px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- CABEÇALHO -->
+  <div class="header">
+    <img src="assets/mascote.png" alt="Mascote Amigo Secreto">
+    <h1>Amigo Secreto</h1>
+  </div>
+
+  <!-- ÁREA PRINCIPAL -->
+  <div class="container">
+    <p style="font-weight:600;">Digite um nome e adicione à lista</p>
+
+    <div class="controls">
+      <input id="nomeAmigo" placeholder="Digite um nome e adicione à lista">
+      <button onclick="adicionarNome()">Adicionar</button>
+    </div>
+
+    <ul id="listaNomes"></ul>
+
+    <button onclick="sortearAmigo()">🎁 Sortear amigo</button>
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    let amigos = ["Joao","Maria","Jessica","Carlos","Claudia","Carol"];
+    let sorteados = [];
+
+    function renderizarLista(){
+      const ul = document.getElementById('listaNomes');
+      ul.innerHTML='';
+      amigos.forEach(n=>{
+        const li=document.createElement('li');
+        li.textContent=n;
+        ul.appendChild(li);
+      });
+    }
+
+    function adicionarNome(){
+      const input=document.getElementById('nomeAmigo');
+      const nome=input.value.trim();
+      const res=document.getElementById('resultado');
+      res.textContent='';
+      res.className='';
+
+      if(!nome) return;
+      if(amigos.includes(nome)){
+        res.textContent=`⚠️ O nome "${nome}" já foi incluído.`;
+        res.className='erro';
+        return;
+      }
+
+      amigos.push(nome);
+      renderizarLista();
+      res.textContent=`✅ O nome "${nome}" foi adicionado.`;
+      res.className='sucesso';
+      input.value='';
+      input.focus();
+    }
+
+    function sortearAmigo(){
+      const res=document.getElementById('resultado');
+      res.textContent='';
+      res.className='';
+
+      const disponiveis=amigos.filter(n=>!sorteados.includes(n));
+      if(disponiveis.length===0){
+        res.textContent='Todos os amigos já foram sorteados!';
+        res.className='erro';
+        return;
+      }
+
+      const idx=Math.floor(Math.random()*disponiveis.length);
+      const sorteado=disponiveis[idx];
+      sorteados.push(sorteado);
+
+      res.textContent=`🎉 O amigo sorteado é: ${sorteado}`;
+      res.className='sucesso';
+    }
+
+    window.addEventListener('DOMContentLoaded', renderizarLista);
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
